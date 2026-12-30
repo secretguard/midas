@@ -17,6 +17,7 @@
 .remove-btn { background:none; border:none; font-size:1.1rem; cursor:pointer; opacity:0.4; transition:opacity 0.15s; }
 .remove-btn:hover { opacity:1; }
 .summary-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; position:sticky; top:80px; }
+@media(max-width:800px){ .summary-card { position:static; } }
 .summary-card h3 { font-family:var(--display); font-weight:900; font-size:1.1rem; margin-bottom:1.25rem; }
 .summary-row { display:flex; justify-content:space-between; font-size:0.875rem; margin-bottom:0.75rem; }
 .summary-row.total { font-weight:700; font-size:1rem; padding-top:0.75rem; border-top:1px solid var(--border); margin-top:0.75rem; }
