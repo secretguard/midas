@@ -1,6 +1,6 @@
 # Third-party notices
 
-ShopEasy is released under the MIT License (see `LICENSE`). The icons drawn in
+Midas is released under the MIT License (see `LICENSE`). The icons drawn in
 `templates/base.html` in both apps come from the projects below, which are also
 MIT licensed and keep their own copyright.
 
