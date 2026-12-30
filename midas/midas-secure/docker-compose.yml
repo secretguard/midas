@@ -1,0 +1,8 @@
+services:
+  midas-secure:
+    build: .
+    container_name: midas-secure-lab
+    ports:
+      - "5001:5001"
+    restart: unless-stopped
+    # No JWT_SECRET here on purpose: the app creates a random one each time it starts.

@@ -1,0 +1,20 @@
+services:
+
+  # ── Vulnerable version ──────────────────────────────────
+  # http://localhost:5000
+  midas-vulnerable:
+    build: ./midas-vulnerable
+    container_name: midas-vulnerable
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  # ── Secure version ──────────────────────────────────────
+  # http://localhost:5001
+  midas-secure:
+    build: ./midas-secure
+    container_name: midas-secure
+    ports:
+      - "5001:5001"
+    restart: unless-stopped
+    # No JWT_SECRET here on purpose: the app creates a random one each time it starts.

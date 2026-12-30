@@ -1,0 +1,7 @@
+services:
+  midas:
+    build: .
+    container_name: midas-lab
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
