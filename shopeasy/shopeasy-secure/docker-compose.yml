@@ -5,5 +5,4 @@ services:
     ports:
       - "5001:5001"
     restart: unless-stopped
-    environment:
-      - JWT_SECRET=change-this-to-a-real-secret-in-production
+    # No JWT_SECRET here on purpose: the app creates a random one each time it starts.
