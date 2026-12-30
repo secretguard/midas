@@ -35,7 +35,7 @@ A free, hands-on API security lab for beginners. Two copies of the same store ru
 You need [Docker](https://docs.docker.com/get-started/get-docker/) with Docker Compose.
 
 ```bash
-git clone https://github.com/secretguard/shopeasy.git midas
+git clone https://github.com/secretguard/midas.git
 cd midas/midas
 docker compose up --build -d
 ```
@@ -148,7 +148,7 @@ Both stores use Flask, PyJWT and SQLite.
 
 ## Contributing
 
-Found a bug, or a step that confused you? [Open an issue](https://github.com/secretguard/shopeasy/issues). Fixes and new attack ideas are welcome as pull requests. If you add a weakness to the vulnerable store, please add its fix to the other one.
+Found a bug, or a step that confused you? [Open an issue](https://github.com/secretguard/midas/issues). Fixes and new attack ideas are welcome as pull requests. If you add a weakness to the vulnerable store, please add its fix to the other one.
 
 ## Responsible use
 
