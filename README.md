@@ -110,7 +110,7 @@ TOKEN=$(curl -s http://localhost:5000/api/login \
 | Admin user list, no login | Returns every account | `401` | Login and admin role required, passwords never returned |
 | Another customer's order | Returns the order | `403` | Order must belong to the signed-in user |
 | Another user's messages | Returns their inbox | Returns only your own | User ID comes from the token only |
-| Forged admin token | Accepted | `401` | Different secret, and the role is read from the database |
+| Forged admin token | Accepted | `401` | Random secret created at startup, and the role is read from the database |
 | Many login attempts | Never blocked | `429` after 10 a minute | Login rate limit |
 
 To see the fixes in code, compare the two files from the `shopeasy` folder:
@@ -120,7 +120,7 @@ diff -y -W 200 shopeasy-vulnerable/app.py shopeasy-secure/app.py | less
 ```
 
 > [!NOTE]
-> "Fixed" means the attacks above no longer work. It is teaching code, not a template for a real store. For example, the Compose files contain a placeholder `JWT_SECRET` that anyone can read here, and someone who knows it can sign a token for the admin's user ID. Passwords use a fast hash with a shared salt, where a real app should use Argon2 or bcrypt. Spotting why these matter is a good extra exercise.
+> "Fixed" means the attacks above no longer work. It is teaching code, not a template for a real store. For example, passwords use a fast hash with a shared salt, where a real app should use Argon2 or bcrypt. Working out why that matters is a good extra exercise.
 
 ## What's inside
 
@@ -142,7 +142,7 @@ Both stores use Flask, PyJWT and SQLite.
 | Port 5000 is already in use on a Mac | AirPlay Receiver uses it. Turn it off in System Settings, or change `"5000:5000"` to `"5050:5000"` in `docker-compose.yml` and use port 5050. |
 | `Cannot connect to the Docker daemon` | Start Docker Desktop, or run `sudo systemctl start docker` on Linux. |
 | `Too many login attempts` on port 5001 | That is the rate limit working. Wait a minute. |
-| `Invalid or expired token` | Tokens last 24 hours and work only on the store that issued them. Sign in again. |
+| `Invalid or expired token` | Tokens last 24 hours and work only on the store that issued them. The fixed store also creates a new secret each time it starts, which ends old sessions. Sign in again. |
 
 ## Contributing
 
