@@ -5,6 +5,7 @@
 .profile-layout { display:grid; grid-template-columns:260px 1fr; gap:2rem; align-items:start; }
 @media(max-width:700px){ .profile-layout { grid-template-columns:1fr; } }
 .profile-sidebar { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; text-align:center; position:sticky; top:80px; }
+@media(max-width:700px){ .profile-sidebar { position:static; } }
 .avatar { width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--accent)); display:flex; align-items:center; justify-content:center; color:white; font-family:var(--display); font-weight:900; font-size:1.75rem; margin:0 auto 1rem; }
 .profile-name { font-family:var(--display); font-weight:800; font-size:1.1rem; }
 .profile-email { font-size:0.82rem; color:var(--muted); margin-top:0.2rem; }
@@ -31,17 +32,11 @@
       <div style="color:var(--muted);font-size:0.875rem">Loading…</div>
     </div>
     <div class="section-card">
-      <h3>🔒 JWT Token Inspector</h3>
-      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem">Your session token. Notice what's different compared to the vulnerable version.</p>
+      <h3>Session token</h3>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem">The token this store gave you when you signed in.</p>
       <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;font-size:0.72rem;font-family:monospace;word-break:break-all;color:var(--primary);margin-bottom:1rem" id="token-display"></div>
       <button class="btn btn-ghost btn-sm" onclick="decodeToken()">Decode Token</button>
       <div id="decoded-token" style="margin-top:1rem;display:none"></div>
-      <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:var(--radius-sm);padding:1rem;margin-top:1rem;font-size:0.82rem;color:#065f46">
-        <strong>✓ What's fixed here:</strong><br>
-        The token payload contains only <code style="font-family:monospace;background:#d1fae5;padding:0.1rem 0.3rem;border-radius:3px">user_id</code> and <code style="font-family:monospace;background:#d1fae5;padding:0.1rem 0.3rem;border-radius:3px">exp</code>.<br>
-        There is <strong>no role claim</strong> — so forging a token with <code style="font-family:monospace;background:#d1fae5;padding:0.1rem 0.3rem;border-radius:3px">role: admin</code> has no effect.<br>
-        The server always looks up the role from the database on every request.
-      </div>
     </div>
   </div>
 </div>
@@ -94,9 +89,7 @@ async function decodeToken() {
   }
   el.innerHTML = `
     <p style="font-size:0.78rem;font-weight:700;color:var(--muted);margin-bottom:0.5rem">PAYLOAD</p>
-    <pre style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:0.75rem;font-size:0.75rem;overflow-x:auto;margin-bottom:0.5rem">${JSON.stringify(res.payload,null,2)}</pre>
-    <p style="font-size:0.75rem;color:#059669;margin-top:0.25rem">✓ ${res.note}</p>
-    <p style="font-size:0.75rem;color:var(--muted);margin-top:0.25rem">Notice: no "role" field in the payload — the server never trusts a role from the token.</p>`;
+    <pre style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:0.75rem;font-size:0.75rem;overflow-x:auto;margin-bottom:0.5rem">${JSON.stringify(res.payload,null,2)}</pre>`;
 }
 
 function logout() {

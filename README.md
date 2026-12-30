@@ -47,12 +47,13 @@ docker compose up --build -d
 
 Sign in to either store with one of these accounts:
 
-| Username | Password | User ID | Role |
-|---|---|:---:|---|
-| `alice` | `alice123` | 1 | user (start here) |
-| `bob` | `bob456` | 2 | user |
-| `charlie` | `charlie789` | 3 | user |
-| `admin` | `adminpass` | 4 | admin |
+| Username | Password | User ID |
+|---|---|:---:|
+| `alice` | `alice123` | 1 (start here) |
+| `bob` | `bob456` | 2 |
+| `charlie` | `charlie789` | 3 |
+
+There is also an `admin` account. Its password isn't listed, because no attack needs you to be given it.
 
 To stop the lab and reset its data, run `docker compose down`.
 
