@@ -6,6 +6,8 @@
 
 A free, hands-on API security lab for beginners. Two copies of the same store run side by side:<br>one vulnerable on purpose, one with those holes closed.
 
+Listed in the [OWASP Vulnerable Web Applications Directory](https://vwad.owasp.org/app/midas/).
+
 <sub>Formerly called ShopEasy.</sub>
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
